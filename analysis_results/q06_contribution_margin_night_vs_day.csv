@@ -1,0 +1,3 @@
+order_period,delivered_orders,total_net_revenue_inr,total_rider_cost_inr,total_packaging_cost_inr,total_night_store_cost_inr,store_nights_billed,zero_order_store_nights,total_contribution_margin_inr,contribution_margin_per_order_inr
+Night (00:00-04:00 IST),29343,3336581.57,1701894.0,205401.0,2060800.0,896,0.0,-631513.43,-21.52
+Day (04:00-24:00 IST),144383,20067264.76,5026270.0,1010681.0,0.0,0,0.0,14030313.76,97.17

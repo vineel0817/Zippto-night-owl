@@ -1,0 +1,56 @@
+ZIPPTO NIGHT OWL - PHASE 2 DUCKDB & PANDAS VERIFICATION REPORT
+====================================================================
+
+1. DUCKDB TABLES LOADED (zippto.duckdb)
+   - orders_delivered        : 316,981 rows
+   - refunds_cleaned         : 10,005 rows
+   - orders_cancelled        : 8,661 rows
+   - customers               : 42,000 rows
+   - stores                  : 28 rows
+   - riders                  : 240 rows
+   - experiment_assignment   : 42,000 rows
+   - cost_rider_by_hour      : 24 rows
+   - raw_orders              : 340,249 rows
+   - cost_parameters         : 1 rows
+
+2. ALL 12 BUSINESS ANSWERS
+   - Q1  | Delivered orders after cleaning (16 weeks)               | 316,981
+   - Q2  | Net GMV by city since launch (ranked)                    | #1 Bengaluru: INR 32,123,771.74; #2 Mumbai: INR 29,164,027.49; #3 Gurugram: INR 17,017,372.66; #4 Hyderabad: INR 16,815,852.52
+   - Q3  | Share of orders since launch that are night (%)          | 16.8904% (29,343 / 173,726)
+   - Q4  | Average Order Value (Night vs Day, since launch)         | Night: INR 475.08 | Day: INR 575.30
+   - Q5  | On-time % (Night vs Day, since launch)                   | Night: 80.3122% | Day: 66.5840%
+   - Q6  | Contribution margin/order (Night vs Day, since launch)   | Night: INR -21.52 | Day: INR 97.17
+   - Q7  | City with most negative contribution margin per night order | Hyderabad (INR -52.14 per night order)
+   - Q8  | Night repeat rate (2+ night orders since launch)         | 85.7159% (7,687 / 8,968)
+   - Q9  | Refund rate (% of GMV, Night vs Day since launch)        | Night: 2.7188% | Day: 1.8104%
+   - Q10 | Duplicate order rows removed                             | 3,702 (1,133 exact + 2,569 post-norm)
+   - Q11 | Raw rows stamped in UTC                                  | 102,224 (30.0439%)
+   - Q12 | Experiment: night orders/user & % lift                   | free_delivery: 0.746706 | control: 0.650129 | Lift: +14.8550%
+
+3. INDEPENDENT SQL vs PANDAS CROSS-VERIFICATION
+   - Total checks executed : 22
+   - Checks passed         : 22 / 22
+
+question                           metric    sql_value pandas_value  match
+      Q1      Delivered orders (16 weeks)       316981       316981   True
+      Q2       Net GMV rank 1 (Bengaluru)  32123771.74  32123771.74   True
+      Q2          Net GMV rank 2 (Mumbai)  29164027.49  29164027.49   True
+      Q2        Net GMV rank 3 (Gurugram)  17017372.66  17017372.66   True
+      Q2       Net GMV rank 4 (Hyderabad)  16815852.52  16815852.52   True
+      Q3            Night order share (%)      16.8904      16.8904   True
+      Q4                  Night AOV (INR)       475.08       475.08   True
+      Q4                    Day AOV (INR)        575.3        575.3   True
+      Q5                  Night On-Time %      80.3122      80.3122   True
+      Q5                    Day On-Time %       66.584       66.584   True
+      Q6         Night CM per order (INR)       -21.52       -21.52   True
+      Q6           Day CM per order (INR)        97.17        97.17   True
+      Q7              Worst Night CM city    Hyderabad    Hyderabad   True
+      Q7 Worst Night CM/order (Hyderabad)       -52.14       -52.14   True
+      Q8            Night repeat rate (%)      85.7159      85.7159   True
+      Q9            Night refund rate (%)       2.7188       2.7188   True
+      Q9              Day refund rate (%)       1.8104       1.8104   True
+     Q10     Duplicate order rows removed         3702         3702   True
+     Q11                     Raw UTC rows       102224       102224   True
+     Q12        Free delivery orders/user     0.746706     0.746706   True
+     Q12              Control orders/user     0.650129     0.650129   True
+     Q12                Experiment % lift       14.855       14.855   True

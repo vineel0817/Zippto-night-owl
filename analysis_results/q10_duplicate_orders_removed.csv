@@ -1,0 +1,2 @@
+raw_order_rows,rows_after_exact_dedup,exact_duplicate_rows_removed,unique_order_ids,post_normalization_duplicate_rows_removed,total_duplicate_order_rows_removed
+340249,339116,1133,336547,2569,3702

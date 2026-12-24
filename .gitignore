@@ -1,0 +1,20 @@
+# Raw datasets
+data/raw/
+data/
+
+# Cleaned datasets
+cleaned_data/*.csv
+
+# Processed datasets
+data/processed/*.csv
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Secrets
+.env

@@ -1,0 +1,5 @@
+worst_margin_rank,city,night_orders,store_nights_billed,total_net_revenue_inr,total_rider_cost_inr,total_packaging_cost_inr,total_night_store_cost_inr,total_contribution_margin_inr,contribution_margin_per_night_order_inr
+1,Hyderabad,5061,224,580268.83,293538.0,35427.0,515200.0,-263896.17,-52.14
+2,Gurugram,5239,224,590355.05,303862.0,36673.0,515200.0,-265379.95,-50.65
+3,Mumbai,8973,224,1014023.42,520434.0,62811.0,515200.0,-84421.58,-9.41
+4,Bengaluru,10070,224,1151934.28,584060.0,70490.0,515200.0,-17815.72,-1.77

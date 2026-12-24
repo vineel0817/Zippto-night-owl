@@ -1,0 +1,77 @@
+ZIPPTO NIGHT OWL - DATA CLEANING & VALIDATION REPORT
+============================================================
+
+1. RAW DATASET ROW COUNTS
+   - orders.csv                : 340,249
+   - customers.csv             : 42,000
+   - stores.csv                : 28
+   - riders.csv                : 240
+   - experiment_assignment.csv : 42,000
+   - cost_rider_by_hour.csv    : 24
+
+2. DUPLICATE ORDER ID INVESTIGATION (ALL 3,702 DUPLICATES)
+   - Unique duplicated order_ids                 : 3,702 (max 2 rows/ID)
+   - Exact full-row duplicates removed           : 1,133
+   - Remaining duplicate pairs after exact dedup : 2,569
+       * DELIVERED pairs : 2,424
+       * REFUNDED pairs  : 81
+       * CANCELLED pairs : 64
+   - Business-column mismatches after UTC->IST & city fix : 0
+     (Checked customer_id, store_id, rider_id, city, created_at_ist, status,
+      gmv, discount, delivery_fee, promo_code, promised_minutes, delivered_minutes, is_test)
+   - Total duplicate order rows removed          : 3,702
+
+3. TIMESTAMP & CITY STANDARDIZATION
+   - Raw rows stamped in UTC (legacy_pos / 'Z')  : 102,224
+   - Converted all UTC timestamps to IST (+05:30).
+   - Standardized all city spellings to: Bengaluru, Mumbai, Gurugram, Hyderabad.
+
+4. TEST ORDERS & CANCELLED ORDERS PRESERVATION
+   - Deduplicated orders                         : 336,547
+   - Test orders removed (is_test == True)       : 900 (all C_TEST_QA)
+   - Real deduplicated orders                    : 335,647
+       * DELIVERED orders (orders_delivered.csv) : 316,981
+       * REFUNDED rows    (refunds_cleaned.csv)  : 10,005
+       * CANCELLED orders (orders_cancelled.csv) : 8,661 (preserved separately!)
+   - Overall real-order cancellation rate        : 2.66%
+
+5. REFUND-TO-PARENT-ORDER LINKING VERIFICATION
+   - Refund rows matched to parent DELIVERED     : 10,005 / 10,005
+   - Unmatched refund rows                       : 0
+   - Multiple refunds on same parent order       : 0
+   - Mismatches (customer/store/rider/city)      : 0/0/0/0
+   - Refund |gmv| exceeding parent gmv           : 0
+   - Full refunds vs partial refunds             : 66 full / 9,939 partial
+   - Night/Day flag differs from parent order    : 4,303 rows (refunds stamped +6h later!)
+   - Since-launch differs from parent order      : 33 rows
+
+6. MISSING DELIVERY TIMES & NUMERIC VALIDATION
+   - DELIVERED missing delivered_minutes         : 0
+   - DELIVERED invalid numeric values            : 0
+   - REFUNDED missing delivered_minutes          : 10,005 (expected for financial refunds)
+   - REFUNDED invalid non-negative gmv           : 0
+   - CANCELLED missing delivered_minutes         : 8,661 (expected for cancelled orders)
+   - CANCELLED invalid gmv (<= 0)                : 0
+
+7. FOREIGN KEY & EXPERIMENT ELIGIBILITY CHECKS
+   - Unmatched customer_id (orders vs customers) : 0
+   - Unmatched store_id / rider_id               : 0 / 0
+   - Order city != Store city / Rider city       : 0 / 0
+   - Experiment assignment covers ALL customers? : True (42,000 / 42,000)
+   - Customers signed up BEFORE 2026-09-28       : 42,000 (0 signed up on/after)
+   - Experiment groups                           : free_delivery=21,098, control=20,902
+   - Assigned users active since launch (any)    : 37,580
+   - Assigned users with post-launch night order : 8,968
+   -> Conclusion: Experiment validation applies to ALL 42,000 customers
+      (100% signed up before launch and were randomized on 2026-09-28).
+
+8. FINAL CLEANED FILES SAVED TO cleaned_data/
+   - orders_cleaned.csv (DELIVERED + REFUNDED)   : 326,986
+   - orders_delivered.csv (DELIVERED only)       : 316,981
+   - orders_cancelled.csv (CANCELLED only)       : 8,661
+   - refunds_cleaned.csv (REFUNDED + parent info): 10,005
+   - customers.csv                               : 42,000
+   - stores.csv                                  : 28
+   - riders.csv                                  : 240
+   - experiment_assignment.csv                   : 42,000
+   - cost_rider_by_hour.csv                      : 24

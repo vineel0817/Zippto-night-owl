@@ -1,0 +1,23 @@
+question,metric,sql_value,pandas_value,match
+Q1,Delivered orders (16 weeks),316981,316981,True
+Q2,Net GMV rank 1 (Bengaluru),32123771.74,32123771.74,True
+Q2,Net GMV rank 2 (Mumbai),29164027.49,29164027.49,True
+Q2,Net GMV rank 3 (Gurugram),17017372.66,17017372.66,True
+Q2,Net GMV rank 4 (Hyderabad),16815852.52,16815852.52,True
+Q3,Night order share (%),16.8904,16.8904,True
+Q4,Night AOV (INR),475.08,475.08,True
+Q4,Day AOV (INR),575.3,575.3,True
+Q5,Night On-Time %,80.3122,80.3122,True
+Q5,Day On-Time %,66.584,66.584,True
+Q6,Night CM per order (INR),-21.52,-21.52,True
+Q6,Day CM per order (INR),97.17,97.17,True
+Q7,Worst Night CM city,Hyderabad,Hyderabad,True
+Q7,Worst Night CM/order (Hyderabad),-52.14,-52.14,True
+Q8,Night repeat rate (%),85.7159,85.7159,True
+Q9,Night refund rate (%),2.7188,2.7188,True
+Q9,Day refund rate (%),1.8104,1.8104,True
+Q10,Duplicate order rows removed,3702,3702,True
+Q11,Raw UTC rows,102224,102224,True
+Q12,Free delivery orders/user,0.746706,0.746706,True
+Q12,Control orders/user,0.650129,0.650129,True
+Q12,Experiment % lift,14.855,14.855,True
